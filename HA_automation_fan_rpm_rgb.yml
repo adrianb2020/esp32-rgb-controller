@@ -1,0 +1,262 @@
+alias: WLED - 1 LED or multiple LEDs # REPLACE WITH YOUR OWN ALIAS NAME
+description: >
+# REPLACE WITH YOUR DESCRIPTION
+  Changes color of 1 LED or mutiple LEDs based on  based on fan RPM states 
+  Optimized to trigger on RPM threshold changes, HA start and automation reload.
+triggers:
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 0 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 1 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 400 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 401 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 500 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 501 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 600 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 601 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 700 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 701 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 800 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 801 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 1000 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 1001 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    above: 1100 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
+    below: 1101 # REPLACE WITH YOUR OWN VALUE
+    trigger: numeric_state
+  - entity_id: light.wled_test_segment_1 # REPLACE WITH YOUR OWN SENSOR NAME
+    from:
+      - unavailable
+      - 'off'
+    to: 'on'
+    trigger: state
+  - entity_id: automation.wled_phanteks_halos # REPLACE WITH YOUR OWN SENSOR NAME
+    to: 'on'
+    trigger: state
+  - event: start
+    trigger: homeassistant
+  - event_type: automation_reloaded
+    trigger: event
+actions:
+  - variables:
+      rpm: '{{ states(''sensor.test_fan_noctua_rpm'') | float(0) }}' # REPLACE WITH YOUR OWN SENSOR NAME
+      # This is an example for Noctua NF-S12B redux with max 1200 rpm
+      # rpm_7 needs to be lower then 1200
+      # Example: If your max rpm is 1200 and rpm_7 is set also to 1200 or higher
+      # you won't have a "pallete' or a 'color_red' for last threshold
+      rpm_0: 0
+      rpm_1: 400
+      rpm_2: 500
+      rpm_3: 600
+      rpm_4: 700
+      rpm_5: 800
+      rpm_6: 1000
+      rpm_7: 1100
+      # NOTE ! Some effects works only with a single 'rgb_color' and others works only with 'palletes'
+      # Use 'pallete Default' when you have only a single RGB LED / In this way you apply the declared 'rgb_color'
+      color_off:
+        - 0
+        - 0
+        - 0
+      color_purple:
+        - 255
+        - 0
+        - 255
+      color_blue:
+        - 0
+        - 0
+        - 255
+      color_light_blue:
+        - 0
+        - 175
+        - 255
+      color_green:
+        - 0
+        - 255
+        - 0
+      color_light_green:
+        - 175
+        - 255
+        - 0
+      color_yellow:
+        - 255
+        - 255
+        - 0
+      color_orange:
+        - 255
+        - 128
+        - 0
+      color_red:
+        - 255
+        - 0
+        - 0
+      target_rgb_color: |
+        {% if rpm == rpm_0 %}
+          {{ color_off }}
+        {% elif rpm <= rpm_1 %}
+          {{ color_purple }}
+        {% elif rpm <= rpm_2 %}
+          {{ color_blue }}   
+        {% elif rpm <= rpm_3 %}
+          {{ color_light_blue }}             
+        {% elif rpm <= rpm_4 %}
+          {{ color_green }}
+        {% elif rpm <= rpm_5 %}
+          {{ color_light_green }}
+        {% elif rpm <= rpm_6 %}
+          {{ color_yellow }}
+        {% elif rpm <= rpm_7 %}
+          {{ color_orange }}
+        {% else %}
+          {{ color_red }}
+        {% endif %}
+      target_brightness_pct: | # values from 0 -> 100
+        {% if rpm == rpm_0 %}
+          0
+        {% elif rpm <= rpm_1 %}
+          90
+        {% elif rpm <= rpm_2 %}
+          90
+        {% elif rpm <= rpm_3 %}
+          90
+        {% elif rpm <= rpm_4 %}
+          90
+        {% elif rpm <= rpm_5 %}
+          90
+        {% elif rpm <= rpm_6 %}
+          90
+        {% elif rpm <= rpm_7 %}
+          90
+        {% else %}
+          100
+        {% endif %}
+      target_effect: | # exact name of the effect from WLED software
+        {% if rpm == rpm_0 %}
+          Solid
+        {% elif rpm <= rpm_1 %}
+          Candle Multi
+        {% elif rpm <= rpm_2 %}
+          Candle Multi
+        {% elif rpm <= rpm_3 %}
+          Candle Multi
+        {% elif rpm <= rpm_4 %}
+          Candle Multi
+        {% elif rpm <= rpm_5 %}
+          Candle Multi
+        {% elif rpm <= rpm_6 %}
+          Candle Multi
+        {% elif rpm <= rpm_7 %}
+          Candle Multi
+        {% else %}
+          Blink
+        {% endif %}
+      target_palette: | # exact name of the pallete from WLED software
+        {% if rpm == rpm_0 %}
+          Default
+        {% elif rpm <= rpm_1 %}
+          Custom 1
+        {% elif rpm <= rpm_2 %}
+          Custom 2
+        {% elif rpm <= rpm_3 %}
+          Custom 3
+        {% elif rpm <= rpm_4 %}
+          Custom 4
+        {% elif rpm <= rpm_5 %}
+          Custom 5
+        {% elif rpm <= rpm_6 %}
+          Custom 6
+        {% elif rpm <= rpm_7 %}
+          Custom 7
+        {% else %}
+          Default
+        {% endif %}
+      target_speed: | # values from 0 -> 255
+        {% if rpm == rpm_0 %}
+          0
+        {% elif rpm <= rpm_1 %}
+          128
+        {% elif rpm <= rpm_2 %}
+          128
+        {% elif rpm <= rpm_3 %}
+          128
+        {% elif rpm <= rpm_4 %}
+          128
+        {% elif rpm <= rpm_5 %}
+          128
+        {% elif rpm <= rpm_6 %}
+          128
+        {% elif rpm <= rpm_7 %}
+          128
+        {% else %}
+          128
+        {% endif %}
+      target_intensity: | # values from 0 -> 255
+        {% if rpm == rpm_0 %}
+          0
+        {% elif rpm <= rpm_1 %}
+          255
+        {% elif rpm <= rpm_2 %}
+          128
+        {% elif rpm <= rpm_3 %}
+          128
+        {% elif rpm <= rpm_4 %}
+          128
+        {% elif rpm <= rpm_5 %}
+          128
+        {% elif rpm <= rpm_6 %}
+          128
+        {% elif rpm <= rpm_7 %}
+          128
+        {% else %}
+          128
+        {% endif %}
+  - action: select.select_option
+    target:
+      entity_id: select.wled_test_segment_1_color_palette # REPLACE WITH YOUR OWN SENSOR NAME
+    data:
+      option: '{{ target_palette | trim }}'
+  - action: number.set_value
+    target:
+      entity_id: number.wled_test_segment_1_speed # REPLACE WITH YOUR OWN SENSOR NAME
+    data:
+      value: '{{ target_speed | int }}'
+  - action: number.set_value
+    target:
+      entity_id: number.wled_test_segment_1_intensity # REPLACE WITH YOUR OWN SENSOR NAME
+    data:
+      value: '{{ target_intensity | int }}'
+  - action: light.turn_on
+    target:
+      entity_id: light.wled_test_segment_1 # REPLACE WITH YOUR OWN SENSOR NAME
+    data:
+      rgb_color: '{{ target_rgb_color }}'
+      brightness_pct: '{{ target_brightness_pct | int }}'
+      effect: '{{ target_effect | trim }}'
