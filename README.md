@@ -50,7 +50,7 @@ https://www.tme.com/
 https://www.aliexpress.com
 
 | Reference | Component | Manufacturer |
-|:---|:---|
+|:---|:---|:---|
 | U1 | ESP32 DevKit V1 | Generic |
 | * | PCB mount Mini Fuse Holder | Generic |
 | * | 1.27mm closed jumper | Generic |
