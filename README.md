@@ -45,7 +45,7 @@ https://www.tme.com/
 | J1 J2 |  2.54mm 1x2 male pin header | Connfly |
 | J3 J4 J5 J6 J7 J8 J9 J10 J11 J12 | 2.54mm 1x3 male pin header | Connfly |
 | J13 | B2P-VH 3.96mm 1x2 | JST |
-| J14 J15 J16 J17 J18 | DS1031-01-1*10P8BV31-3A 1.27mm 1x10 male pin header (+plus jumpers) | Connfly |
+| J14 J15 J16 J17 J18 | DS1031-01-1*10P8BV31-3A 1.27mm 1x10 male pin header | Connfly |
 
 ## Components from Aliexpress used in this project:
 https://www.aliexpress.com
