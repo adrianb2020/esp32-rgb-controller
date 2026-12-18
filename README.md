@@ -4,8 +4,8 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 
 ## Included files
 
-- Home Assistant yaml automation file for fan RPM to RGB
-- Home Assistant yaml automation file for temperature to RGB
+- Home Assistant yaml automation file for fan RPM to RGB (make sure to replace with your own values)
+- Home Assistant yaml automation file for temperature to RGB (make sure to replace with your own values)
 - PCB for reference
 - Schematic in svg file format
 
