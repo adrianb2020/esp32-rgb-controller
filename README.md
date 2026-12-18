@@ -44,6 +44,6 @@ https://www.tme.eu/
 https://www.aliexpress.com
 
 | Component | Manufacturer |
-|:---|:---|:---|
+|:---|:---|
 | PCB mount Mini Fuse Holder | Generic |
 | 1.27mm closed jumper | Generic |
