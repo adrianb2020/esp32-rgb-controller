@@ -17,8 +17,8 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 
 ## Components used in this project:
 
-| Reference | Component |
-|:---|:---|
+| Reference | Component | Manufacturer |
+|:---|:---|:---|
 | U1 | ESP32 DevKit V1 |
 | U2 U3 U4 | SN74AHCT125DR Quadruple Bus Buffer SO14 | Texas Instruments |
 | U4 | MOCD207R2M 2ch Optocoupler |
