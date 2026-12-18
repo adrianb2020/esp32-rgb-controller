@@ -15,7 +15,8 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 
 ![Schematic](Schematic.svg)
 
-## Components used in this project:
+## Components from TME used in this project:
+https://www.tme.eu/
 
 | Reference | Component | Manufacturer |
 |:---|:---|:---|
@@ -38,3 +39,11 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 | J3 J4 J5 J6 J7 J8 J9 J10 J11 J12 | 2.54mm 1x3 male pin header | Connfly |
 | J13 | B2P-VH 3.96mm 1x2 | JST |
 | J14 J15 J16 J17 J18 | DS1031-01-1*10P8BV31-3A 1.27mm 1x10 male pin header (+plus jumpers) | Connfly |
+
+## Components from Aliexpress used in this project:
+https://www.aliexpress.com
+
+| Component | Manufacturer |
+|:---|:---|:---|
+| PCB mount Mini Fuse Holder | Generic |
+| 1.27mm closed jumper | Generic |
