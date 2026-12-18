@@ -16,7 +16,7 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 ![Schematic](Schematic.svg)
 
 ## Components from TME used in this project:
-https://www.tme.eu/
+https://www.tme.com/
 
 | Reference | Component | Manufacturer |
 |:---|:---|:---|
