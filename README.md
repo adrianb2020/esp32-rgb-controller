@@ -27,7 +27,6 @@ https://www.tme.com/
 
 | Reference | Component | Manufacturer |
 |:---|:---|:---|
-| U1 | ESP32 DevKit V1 | Generic |
 | U2 U3 U4 | SN74AHCT125DR Quadruple Bus Buffer SO14 | Texas Instruments |
 | C1 C4 C5 C6 | VJ1206Y104KXACW1BC MLCC 1206 0.1uf 50V  | Vishay |
 | C2 C3 | GRM31CR71C106KA12L MLCC 1206 16uf 25V  | Murata |
@@ -52,5 +51,6 @@ https://www.aliexpress.com
 
 | Component | Manufacturer |
 |:---|:---|
-| PCB mount Mini Fuse Holder | Generic |
-| 1.27mm closed jumper | Generic |
+| U1 | ESP32 DevKit V1 | Generic |
+| * | PCB mount Mini Fuse Holder | Generic |
+| * | 1.27mm closed jumper | Generic |
