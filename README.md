@@ -49,7 +49,7 @@ https://www.tme.com/
 ## Components from Aliexpress used in this project:
 https://www.aliexpress.com
 
-| Component | Manufacturer |
+| Reference | Component | Manufacturer |
 |:---|:---|
 | U1 | ESP32 DevKit V1 | Generic |
 | * | PCB mount Mini Fuse Holder | Generic |
