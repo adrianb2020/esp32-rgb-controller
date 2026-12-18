@@ -1,4 +1,4 @@
-# ESP32 Fan Controller based on WLED software
+# ESP32 RGB Controller with WLED software
 
 This project can show RGB colors based on temperature and fan RPM values via WLED and Home Assistant  
 
