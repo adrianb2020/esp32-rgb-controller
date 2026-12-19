@@ -29,7 +29,7 @@ GPIO Channels:
 
 ### 🎬 Watch the YouTube video 👇
 
-[![Watch the video](thumbnail.png)](https://youtu.be/jcP5btb1LrI)
+[![Watch the video](thumbnail.png)](https://youtu.be/7K18P6LXwe4)
 
 ## Schematic
 
