@@ -15,10 +15,11 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 - 1 included DS18B20+ temperature sensor for monitoring PCB load temperature
 
 GPIO Channels:
-CH 1 - GPIO 1
-CH 2 - GPIO 3
-CH 3 - GPIO 19
-CH 4 - GPIO 18
+
+- CH 1 - GPIO 1
+- CH 2 - GPIO 3
+- CH 3 - GPIO 19
+- CH 4 - GPIO 18
 CH 5 - GPIO 16
 CH 6 - GPIO 4
 CH 7 - GPIO 33
