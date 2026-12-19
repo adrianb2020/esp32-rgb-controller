@@ -16,7 +16,7 @@ This project can show RGB colors based on temperature and fan RPM values via WLE
 
 ### 🎬 Watch the YouTube video 👇
 
-[![Watch the video](thumbnail.png)](https://youtu.be/DUz9HqbQou8)
+[![Watch the video](thumbnail.png)](https://youtu.be/jcP5btb1LrI)
 
 ## Schematic
 
