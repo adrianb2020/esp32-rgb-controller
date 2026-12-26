@@ -52,13 +52,13 @@ triggers:
   - entity_id: sensor.test_fan_noctua_rpm # REPLACE WITH YOUR OWN SENSOR NAME
     below: 1101 # REPLACE WITH YOUR OWN VALUE
     trigger: numeric_state
-  - entity_id: light.wled_test_segment_1 # REPLACE WITH YOUR OWN SENSOR NAME
+  - entity_id: light.wled_test_segment_1 # REPLACE WITH YOUR OWN LIGHT NAME
     from:
       - unavailable
       - 'off'
     to: 'on'
     trigger: state
-  - entity_id: automation.wled_phanteks_halos # REPLACE WITH YOUR OWN SENSOR NAME
+  - entity_id: automation.wled_phanteks_halos # REPLACE WITH YOUR CURRENT AUTOMATION NAME
     to: 'on'
     trigger: state
   - event: start
@@ -240,22 +240,22 @@ actions:
         {% endif %}
   - action: select.select_option
     target:
-      entity_id: select.wled_test_segment_1_color_palette # REPLACE WITH YOUR OWN SENSOR NAME
+      entity_id: select.wled_test_segment_1_color_palette # REPLACE WITH YOUR OWN SELECT NAME
     data:
       option: '{{ target_palette | trim }}'
   - action: number.set_value
     target:
-      entity_id: number.wled_test_segment_1_speed # REPLACE WITH YOUR OWN SENSOR NAME
+      entity_id: number.wled_test_segment_1_speed # REPLACE WITH YOUR OWN NUMBER NAME
     data:
       value: '{{ target_speed | int }}'
   - action: number.set_value
     target:
-      entity_id: number.wled_test_segment_1_intensity # REPLACE WITH YOUR OWN SENSOR NAME
+      entity_id: number.wled_test_segment_1_intensity # REPLACE WITH YOUR OWN NUMBER NAME
     data:
       value: '{{ target_intensity | int }}'
   - action: light.turn_on
     target:
-      entity_id: light.wled_test_segment_1 # REPLACE WITH YOUR OWN SENSOR NAME
+      entity_id: light.wled_test_segment_1 # REPLACE WITH YOUR OWN LIGHT NAME
     data:
       rgb_color: '{{ target_rgb_color }}'
       brightness_pct: '{{ target_brightness_pct | int }}'
